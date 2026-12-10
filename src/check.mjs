@@ -1,0 +1,78 @@
+// Kiểm tra data/rates.json sau mỗi lần lấy giá; quy tắc khớp bảng giá (chốt 10/12/2026).
+// Dùng: node src/check.mjs data/rates.json data/alert-state.json
+// - In kết quả ra stdout.
+// - Gửi Telegram khi DANH SÁCH LỖI THAY ĐỔI (có lỗi mới hoặc đã hết lỗi), để không báo lặp mỗi giờ.
+//   Cần secret TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID; thiếu thì bỏ qua.
+// - Exit 1 khi có lỗi -> lần chạy GitHub Actions báo đỏ (GitHub tự gửi email).
+import { readFile, writeFile } from 'node:fs/promises';
+
+const H = 3600e3;
+const vnDate = (t) => new Date(new Date(t).getTime() + 7 * H).toISOString().slice(0, 10);
+const vnTime = (t) => new Date(new Date(t).getTime() + 7 * H).toISOString().slice(11, 19);
+
+// [tên hiển thị, nguồn, trường, quy tắc thời gian]
+const ITEMS = [
+  ['Binance', 'binance_5k', 'SELL_5K', 'fresh2h'],
+  ['Rapira', 'rapira_5k', 'ASK_VWAP_5K', 'fresh2h'],
+  ['VRB', 'vrb', 'RUB_SELL', 'sameDay'],
+  ['CBR VND/RUB', 'cbr', 'VND_PER_RUB', 'cbr'],
+  ['CBR USD', 'cbr', 'RUB_PER_USD', 'cbr'],
+  ['CBR EUR', 'cbr', 'RUB_PER_EUR', 'cbr'],
+  ['VCB USD', 'vcb', 'USD_SELL', 'sameDay'],
+  ['VCB EUR', 'vcb', 'EUR_SELL', 'sameDay']
+];
+
+export function check(data, now = new Date()) {
+  const today = vnDate(now);
+  const errors = [];
+  const gen = data && data.generated_at ? new Date(data.generated_at) : null;
+  if (!gen || now - gen > 2 * H) errors.push(`File giá cũ (${gen ? vnTime(gen) + ' ' + vnDate(gen) : 'không có'})`);
+  for (const [name, key, field, rule] of ITEMS) {
+    const s = data && data.sources && data.sources[key];
+    const v = s && s.values && s.values[field];
+    if (!s || s.status !== 'LIVE_VERIFIED' || typeof v !== 'number' || !isFinite(v) || v <= 0) {
+      errors.push(`${name} lỗi${s && s.status && s.status !== 'LIVE_VERIFIED' ? ' (' + s.status + ')' : ''}`);
+      continue;
+    }
+    if (rule === 'fresh2h' && now - new Date(s.fetched_at) > 2 * H) errors.push(`${name} cũ hơn 2 giờ`);
+    if (rule === 'sameDay' && (!s.effective_at || vnDate(s.effective_at) !== today)) errors.push(`${name} không phải giá hôm nay (${s.effective_at ? vnDate(s.effective_at) : '?'})`);
+    if (rule === 'cbr' && (!s.effective_at || String(s.effective_at).slice(0, 10) < today)) errors.push(`${name} hiệu lực ${s.effective_at || '?'} < hôm nay`);
+  }
+  // gộp lỗi trùng của cùng nguồn CBR
+  return { errors: [...new Set(errors)], total: ITEMS.length, today };
+}
+
+async function telegram(text) {
+  const { TELEGRAM_BOT_TOKEN: t, TELEGRAM_CHAT_ID: c } = process.env;
+  if (!t || !c) return false;
+  const r = await fetch(`https://api.telegram.org/bot${t}/sendMessage`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: c, text, disable_web_page_preview: true })
+  });
+  if (!r.ok) console.log('Telegram lỗi HTTP', r.status);
+  return r.ok;
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const [file = 'data/rates.json', stateFile = 'data/alert-state.json'] = process.argv.slice(2);
+  let data = null;
+  try { data = JSON.parse(await readFile(file, 'utf8')); } catch (e) { /* để check báo lỗi */ }
+  const now = new Date();
+  const { errors, total } = check(data, now);
+  const stamp = vnTime(now);
+  const msg = errors.length
+    ? `⚠️ Error ${errors.length}/${total} · ${errors.join(' · ')} · ${stamp}`
+    : `✅ OK ${total}/${total} · ${stamp}`;
+  console.log(msg);
+
+  let prev = null;
+  try { prev = JSON.parse(await readFile(stateFile, 'utf8')); } catch (e) {}
+  const key = errors.join('|');
+  if (!prev || prev.key !== key) {
+    const sent = await telegram(prev && !errors.length ? '✅ Đã hết lỗi · ' + stamp : msg);
+    console.log(sent ? 'Đã gửi Telegram' : 'Không gửi Telegram (chưa cấu hình hoặc lỗi)');
+    await writeFile(stateFile, JSON.stringify({ key, at: now.toISOString() }) + '\n');
+  }
+  process.exitCode = errors.length ? 1 : 0;
+}

@@ -1,7 +1,7 @@
 name: Cap nhat ty gia
 on:
   schedule:
-    - cron: '7 * * * *'   # mỗi giờ, phút 17 (UTC)
+    - cron: '7 * * * *'   # du phong; lich chinh do cron-job.org goi moi gio phut 7
   workflow_dispatch:
   push:
     branches: [main]
@@ -23,6 +23,13 @@ jobs:
         run: npm test
       - name: Lay gia 5 nguon
         run: npm run fetch | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Kiem tra 8 gia
+        id: check
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node src/check.mjs data/rates.json data/alert-state.json | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Commit data
         run: |
           git config user.name "rates-bot"
@@ -32,3 +39,8 @@ jobs:
           git commit -m "data: cap nhat ty gia $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase -q origin main
           git push
+      - name: Bao loi (GitHub gui email)
+        if: steps.check.outcome == 'failure'
+        run: |
+          echo "::error::Co loi gia moi - xem muc Kiem tra 8 gia"
+          exit 1

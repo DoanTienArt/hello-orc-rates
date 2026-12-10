@@ -3,7 +3,7 @@
 // - In kết quả ra stdout.
 // - Gửi Telegram khi DANH SÁCH LỖI THAY ĐỔI (có lỗi mới hoặc đã hết lỗi), để không báo lặp mỗi giờ.
 //   Cần secret TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID; thiếu thì bỏ qua.
-// - Exit 1 khi có lỗi -> lần chạy GitHub Actions báo đỏ (GitHub tự gửi email).
+// - Exit 1 khi có lỗi mới -> lần chạy GitHub Actions báo đỏ (GitHub tự gửi email).
 import { readFile, writeFile } from 'node:fs/promises';
 
 const H = 3600e3;
@@ -74,5 +74,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     console.log(sent ? 'Đã gửi Telegram' : 'Không gửi Telegram (chưa cấu hình hoặc lỗi)');
     await writeFile(stateFile, JSON.stringify({ key, at: now.toISOString() }) + '\n');
   }
-  process.exitCode = errors.length ? 1 : 0;
+  // Chỉ báo đỏ (=> GitHub gửi email) khi có lỗi MỚI so với lần trước, tránh email lặp mỗi giờ.
+  process.exitCode = errors.length && (!prev || prev.key !== key) ? 1 : 0;
 }

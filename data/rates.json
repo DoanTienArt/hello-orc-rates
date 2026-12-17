@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-17T00:07:10.785Z",
+  "generated_at": "2026-12-17T01:07:12.273Z",
   "target_usdt": 5000,
   "sources": {
     "cbr": {
@@ -9,7 +9,7 @@
       "unit": "VND/RUB; RUB/USD; RUB/EUR",
       "side": "chính thức",
       "url": "https://www.cbr.ru/scripts/XML_daily.asp",
-      "fetched_at": "2026-12-17T00:07:09.017Z",
+      "fetched_at": "2026-12-17T01:07:10.361Z",
       "status": "LIVE_VERIFIED",
       "effective_at": "2026-12-17",
       "values": {
@@ -33,7 +33,7 @@
           }
         }
       },
-      "last_success_at": "2026-12-17T00:07:09.017Z",
+      "last_success_at": "2026-12-17T01:07:10.361Z",
       "error": null,
       "last_good": null
     },
@@ -43,15 +43,15 @@
       "unit": "VND/USD; VND/EUR",
       "side": "SELL (bán)",
       "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
-      "fetched_at": "2026-12-17T00:07:09.045Z",
+      "fetched_at": "2026-12-17T01:07:10.398Z",
       "status": "LIVE_VERIFIED",
-      "effective_at": "2026-12-17T06:56:45+07:00",
+      "effective_at": "2026-12-17T08:06:11+07:00",
       "values": {
         "USD_SELL": 26260,
         "EUR_SELL": 28731.87
       },
       "detail": {
-        "source_datetime_raw": "12/17/2026 6:56:45 AM",
+        "source_datetime_raw": "12/17/2026 8:06:11 AM",
         "timezone_note": "Giờ VCB giả định GMT+7",
         "USD": {
           "SELL": 26260,
@@ -64,7 +64,7 @@
           "BUY_TRANSFER": 27568.3
         }
       },
-      "last_success_at": "2026-12-17T00:07:09.045Z",
+      "last_success_at": "2026-12-17T01:07:10.398Z",
       "error": null,
       "last_good": null
     },
@@ -75,17 +75,17 @@
       "side": "ASK",
       "volume": "đầu sổ, KHÔNG phải 5K",
       "url": "https://api.rapira.net/open/market/rates",
-      "fetched_at": "2026-12-17T00:07:09.047Z",
+      "fetched_at": "2026-12-17T01:07:10.399Z",
       "status": "LIVE_VERIFIED",
       "effective_at": null,
       "values": {
-        "ASK_TOP": 87.6
+        "ASK_TOP": 87.59
       },
       "detail": {
-        "best_bid": 87.57,
+        "best_bid": 87.58,
         "fee": 0
       },
-      "last_success_at": "2026-12-17T00:07:09.047Z",
+      "last_success_at": "2026-12-17T01:07:10.399Z",
       "error": null,
       "last_good": null
     },
@@ -96,24 +96,28 @@
       "side": "ASK",
       "volume": "5000 USDT",
       "url": "https://api.rapira.net/market/exchange-plate-mini",
-      "fetched_at": "2026-12-17T00:07:09.047Z",
+      "fetched_at": "2026-12-17T01:07:10.400Z",
       "status": "LIVE_VERIFIED",
       "effective_at": null,
       "values": {
-        "ASK_VWAP_5K": 87.6
+        "ASK_VWAP_5K": 87.59781484
       },
       "detail": {
         "levels_used": [
           {
+            "price": 87.59,
+            "amount": 1092.58
+          },
+          {
             "price": 87.6,
-            "amount": 5000
+            "amount": 3907.42
           }
         ],
         "worst_price": 87.6,
         "book_levels": 24,
         "amount_unit_note": "amount = USDT (suy luận)"
       },
-      "last_success_at": "2026-12-17T00:07:09.047Z",
+      "last_success_at": "2026-12-17T01:07:10.400Z",
       "error": null,
       "last_good": null
     },
@@ -124,11 +128,11 @@
       "side": "Người dùng BÁN USDT (đối tác BUY)",
       "volume": "5000 USDT",
       "url": "https://p2p.binance.com/bapi/c2c/v2/friendly/c2c/adv/search",
-      "fetched_at": "2026-12-17T00:07:09.049Z",
+      "fetched_at": "2026-12-17T01:07:10.402Z",
       "status": "LIVE_VERIFIED",
       "effective_at": null,
       "values": {
-        "SELL_5K": 26130
+        "SELL_5K": 26147
       },
       "detail": {
         "method": "EXACT",
@@ -150,34 +154,42 @@
             ]
           },
           {
+            "advertiser": "SUPERMEN_9999",
+            "price": 26200,
+            "reasons": [
+              "không phải merchant",
+              "lệnh 30 ngày 182 < 1000"
+            ]
+          },
+          {
             "advertiser": "p0Lo1101",
             "price": 26170,
             "reasons": [
-              "lệnh 30 ngày 171 < 1000",
-              "hoàn thành 0.978 < 0.99"
+              "lệnh 30 ngày 152 < 1000",
+              "hoàn thành 0.975 < 0.99"
             ]
           }
         ],
         "ad": {
-          "advertiser": "AnhPhat-8668",
-          "price": 26130,
+          "advertiser": "Tina Hoàng",
+          "price": 26147,
           "user_type": "merchant",
           "user_identity": "MASS_MERCHANT",
-          "month_orders": 3035,
-          "month_finish_rate": 1,
-          "positive_rate": 0.99203187,
+          "month_orders": 1305,
+          "month_finish_rate": 0.999,
+          "positive_rate": 0.99398907,
           "min_vnd": 50000000,
-          "max_vnd": 177262000,
-          "avail_usdt": 6783.85,
+          "max_vnd": 313764000,
+          "avail_usdt": 12000,
           "pay": [
             "BANK",
             "BankTransferVietnam"
           ]
         },
-        "eligible_count": 12,
+        "eligible_count": 15,
         "ads_scanned": 60
       },
-      "last_success_at": "2026-12-17T00:07:09.049Z",
+      "last_success_at": "2026-12-17T01:07:10.402Z",
       "error": null,
       "last_good": null
     },
@@ -187,7 +199,7 @@
       "unit": "VND/RUB",
       "side": "mua tiền mặt / mua CK / bán",
       "url": "https://www.vrbank.com.vn/api/v1/exchange-rate",
-      "fetched_at": "2026-12-17T00:07:09.049Z",
+      "fetched_at": "2026-12-17T01:07:10.403Z",
       "status": "LIVE_VERIFIED",
       "effective_at": "2026-12-16T08:51:00+07:00",
       "values": {
@@ -196,7 +208,7 @@
         "RUB_SELL": 334.27
       },
       "detail": null,
-      "last_success_at": "2026-12-17T00:07:09.049Z",
+      "last_success_at": "2026-12-17T01:07:10.403Z",
       "error": null,
       "last_good": null
     }
@@ -204,7 +216,7 @@
   "derived": {
     "cross_rb": {
       "status": "LIVE_VERIFIED",
-      "VND_PER_RUB": 298.28767123287673,
+      "VND_PER_RUB": 298.4891808974718,
       "formula": "Binance SELL 5K / Rapira ASK VWAP 5K"
     }
   }

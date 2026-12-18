@@ -203,3 +203,4 @@
 {"at":"2026-12-17T22:44:15.043Z","changed":{"rapira_best_ask":{"values":{"ASK_TOP":87.44},"effective_at":null,"status":"LIVE_VERIFIED"},"rapira_5k":{"values":{"ASK_VWAP_5K":87.44},"effective_at":null,"status":"LIVE_VERIFIED"},"binance_5k":{"values":{"SELL_5K":26239},"effective_at":null,"status":"LIVE_VERIFIED"}}}
 {"at":"2026-12-17T23:07:14.690Z","changed":{"binance_5k":{"values":{"SELL_5K":26235},"effective_at":null,"status":"LIVE_VERIFIED"}}}
 {"at":"2026-12-18T00:07:12.454Z","changed":{"binance_5k":{"values":{"SELL_5K":26232},"effective_at":null,"status":"LIVE_VERIFIED"}}}
+{"at":"2026-12-18T01:07:39.267Z","changed":{"vcb":{"values":{"USD_SELL":26290,"EUR_SELL":28716.72},"effective_at":"2026-12-18T08:05:09+07:00","status":"LIVE_VERIFIED"},"rapira_5k":{"values":{"ASK_VWAP_5K":87.45867091625783},"effective_at":null,"status":"LIVE_VERIFIED"},"binance_5k":{"values":{"SELL_5K":26260},"effective_at":null,"status":"LIVE_VERIFIED"}}}

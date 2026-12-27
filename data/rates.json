@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-27T23:07:36.749Z",
+  "generated_at": "2026-12-27T23:39:58.351Z",
   "target_usdt": 5000,
   "sources": {
     "cbr": {
@@ -9,7 +9,7 @@
       "unit": "VND/RUB; RUB/USD; RUB/EUR",
       "side": "chính thức",
       "url": "https://www.cbr.ru/scripts/XML_daily.asp",
-      "fetched_at": "2026-12-27T23:07:26.219Z",
+      "fetched_at": "2026-12-27T23:39:47.816Z",
       "status": "LIVE_VERIFIED",
       "effective_at": "2026-12-26",
       "values": {
@@ -33,7 +33,7 @@
           }
         }
       },
-      "last_success_at": "2026-12-27T23:07:26.219Z",
+      "last_success_at": "2026-12-27T23:39:47.816Z",
       "error": null,
       "last_good": null
     },
@@ -43,15 +43,15 @@
       "unit": "VND/USD; VND/EUR",
       "side": "SELL (bán)",
       "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
-      "fetched_at": "2026-12-27T23:07:26.253Z",
+      "fetched_at": "2026-12-27T23:39:47.858Z",
       "status": "LIVE_VERIFIED",
-      "effective_at": "2026-12-28T05:55:00+07:00",
+      "effective_at": "2026-12-28T06:34:37+07:00",
       "values": {
         "USD_SELL": 26100,
         "EUR_SELL": 28433.41
       },
       "detail": {
-        "source_datetime_raw": "12/28/2026 5:55:00 AM",
+        "source_datetime_raw": "12/28/2026 6:34:37 AM",
         "timezone_note": "Giờ VCB giả định GMT+7",
         "USD": {
           "SELL": 26100,
@@ -64,7 +64,7 @@
           "BUY_TRANSFER": 27281.67
         }
       },
-      "last_success_at": "2026-12-27T23:07:26.253Z",
+      "last_success_at": "2026-12-27T23:39:47.858Z",
       "error": null,
       "last_good": null
     },
@@ -75,17 +75,17 @@
       "side": "ASK",
       "volume": "đầu sổ, KHÔNG phải 5K",
       "url": "https://api.rapira.net/open/market/rates",
-      "fetched_at": "2026-12-27T23:07:26.254Z",
+      "fetched_at": "2026-12-27T23:39:47.860Z",
       "status": "LIVE_VERIFIED",
       "effective_at": null,
       "values": {
         "ASK_TOP": 86.78
       },
       "detail": {
-        "best_bid": 86.77,
+        "best_bid": 86.75,
         "fee": 0
       },
-      "last_success_at": "2026-12-27T23:07:26.254Z",
+      "last_success_at": "2026-12-27T23:39:47.860Z",
       "error": null,
       "last_good": null
     },
@@ -96,24 +96,28 @@
       "side": "ASK",
       "volume": "5000 USDT",
       "url": "https://api.rapira.net/market/exchange-plate-mini",
-      "fetched_at": "2026-12-27T23:07:26.255Z",
+      "fetched_at": "2026-12-27T23:39:47.861Z",
       "status": "LIVE_VERIFIED",
       "effective_at": null,
       "values": {
-        "ASK_VWAP_5K": 86.78
+        "ASK_VWAP_5K": 86.78964803800002
       },
       "detail": {
         "levels_used": [
           {
             "price": 86.78,
-            "amount": 5000
+            "amount": 175.981
+          },
+          {
+            "price": 86.79,
+            "amount": 4824.019
           }
         ],
-        "worst_price": 86.78,
+        "worst_price": 86.79,
         "book_levels": 24,
         "amount_unit_note": "amount = USDT (suy luận)"
       },
-      "last_success_at": "2026-12-27T23:07:26.255Z",
+      "last_success_at": "2026-12-27T23:39:47.861Z",
       "error": null,
       "last_good": null
     },
@@ -124,11 +128,11 @@
       "side": "Người dùng BÁN USDT (đối tác BUY)",
       "volume": "5000 USDT",
       "url": "https://p2p.binance.com/bapi/c2c/v2/friendly/c2c/adv/search",
-      "fetched_at": "2026-12-27T23:07:26.256Z",
+      "fetched_at": "2026-12-27T23:39:47.863Z",
       "status": "LIVE_VERIFIED",
       "effective_at": null,
       "values": {
-        "SELL_5K": 26231
+        "SELL_5K": 26235
       },
       "detail": {
         "method": "EXACT",
@@ -139,6 +143,16 @@
           "minPositiveRate": 0.95
         },
         "skipped_higher_price": [
+          {
+            "advertiser": "User-d2509ep1",
+            "price": 26350,
+            "reasons": [
+              "không phải merchant",
+              "lệnh 30 ngày 23 < 1000",
+              "hoàn thành 0.92 < 0.99",
+              "đánh giá tốt 0 < 0.95"
+            ]
+          },
           {
             "advertiser": "cp14",
             "price": 26310,
@@ -156,35 +170,28 @@
               "không phải merchant",
               "lệnh 30 ngày 1 < 1000"
             ]
-          },
-          {
-            "advertiser": "Donal C",
-            "price": 26233,
-            "reasons": [
-              "lệnh 30 ngày 931 < 1000"
-            ]
           }
         ],
         "ad": {
-          "advertiser": "KhangDang_HoaToc247",
-          "price": 26231,
+          "advertiser": "BabySharkBTC--------",
+          "price": 26235,
           "user_type": "merchant",
           "user_identity": "MASS_MERCHANT",
-          "month_orders": 9671,
-          "month_finish_rate": 0.996,
-          "positive_rate": 0.99952038,
-          "min_vnd": 8000000,
-          "max_vnd": 200000000,
-          "avail_usdt": 1639746.94,
+          "month_orders": 2603,
+          "month_finish_rate": 0.995,
+          "positive_rate": 0.9658162,
+          "min_vnd": 10000000,
+          "max_vnd": 868680000,
+          "avail_usdt": 908351.77,
           "pay": [
             "BANK",
             "BankTransferVietnam"
           ]
         },
-        "eligible_count": 19,
+        "eligible_count": 21,
         "ads_scanned": 60
       },
-      "last_success_at": "2026-12-27T23:07:26.256Z",
+      "last_success_at": "2026-12-27T23:39:47.863Z",
       "error": null,
       "last_good": null
     },
@@ -194,7 +201,7 @@
       "unit": "VND/RUB",
       "side": "mua tiền mặt / mua CK / bán",
       "url": "https://www.vrbank.com.vn/api/v1/exchange-rate",
-      "fetched_at": "2026-12-27T23:07:26.257Z",
+      "fetched_at": "2026-12-27T23:39:47.864Z",
       "status": "UNAVAILABLE",
       "effective_at": null,
       "values": null,
@@ -216,7 +223,7 @@
   "derived": {
     "cross_rb": {
       "status": "LIVE_VERIFIED",
-      "VND_PER_RUB": 302.27010831988935,
+      "VND_PER_RUB": 302.28259467665146,
       "formula": "Binance SELL 5K / Rapira ASK VWAP 5K"
     }
   }

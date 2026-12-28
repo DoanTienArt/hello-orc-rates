@@ -22,6 +22,16 @@ const URL = {
   vrb: 'https://www.vrbank.com.vn/api/v1/exchange-rate',
 };
 
+export const RELAY_FILE = 'data/vrb-relay.json';
+export const RELAY_MAX_AGE_MS = 90 * 60e3;
+async function readRelay(now = Date.now()) {
+  try {
+    const r = JSON.parse(await readFile(RELAY_FILE, 'utf8'));
+    if (!r.received_at || !r.body || now - new Date(r.received_at) > RELAY_MAX_AGE_MS) return null;
+    return r;
+  } catch { return null; }
+}
+
 class SourceError extends Error { constructor(msg, status) { super(msg); this.status = status; } }
 
 async function http(url, init = {}) {
@@ -85,9 +95,21 @@ const SOURCES = {
         detail: { method: pick.kind, reputation_rule: REPUTATION, skipped_higher_price: skipped, ad: brief(pick.ad), below: brief(pick.below), above: brief(pick.above), eligible_count: pick.eligible_count, ads_scanned: ads.length } };
     } },
 
+  // VRB chỉ cho IP Việt Nam (từ 27/12/2026). Máy Mac của chủ dự án lấy hộ và gửi qua workflow_dispatch
+  // (input vrb_b64) -> data/vrb-relay.json. Gọi thẳng trước; lỗi mạng thì dùng bản chuyển tiếp còn mới.
   vrb: { url: URL.vrb, meta: { label: 'VRB', unit: 'VND/RUB', side: 'mua tiền mặt / mua CK / bán' },
-    run: async () => { const p = parseVrb(json(await http(URL.vrb)));
-      return { effective_at: p.effective_at, values: { RUB_BUY_CASH: p.RUB_BUY_CASH, RUB_BUY_TRANSFER: p.RUB_BUY_TRANSFER, RUB_SELL: p.RUB_SELL } }; } },
+    run: async () => {
+      let body, via = 'direct', received_at = null;
+      try { body = await http(URL.vrb); } catch (e) {
+        const relay = await readRelay();
+        if (!relay) throw e;
+        ({ body, received_at } = relay); via = 'mac-relay-vn';
+      }
+      const p = parseVrb(json(body));
+      const detail = { via, received_at, RUB_BUY_CASH: p.RUB_BUY_CASH, RUB_BUY_TRANSFER: p.RUB_BUY_TRANSFER, RUB_SELL: p.RUB_SELL };
+      if (p.RUB_SELL == null) throw new SourceError(`VRB không niêm yết giá bán RUB (mua TM ${p.RUB_BUY_CASH ?? '-'}, mua CK ${p.RUB_BUY_TRANSFER ?? '-'})`, STATUS.UNAVAILABLE);
+      return { effective_at: p.effective_at, values: { RUB_BUY_CASH: p.RUB_BUY_CASH, RUB_BUY_TRANSFER: p.RUB_BUY_TRANSFER, RUB_SELL: p.RUB_SELL }, detail };
+    } },
 };
 
 async function runOne(key, def, prev) {

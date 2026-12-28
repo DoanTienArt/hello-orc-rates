@@ -174,3 +174,10 @@ test('Một nguồn lỗi không làm trắng các nguồn khác; giá cũ chỉ
     assert.equal(hist.length, 1); // lần 2 không có giá đổi -> không ghi lịch sử
   } finally { globalThis.fetch = realFetch; console.log = log; }
 });
+
+test('VRB chỉ niêm yết mua tiền mặt -> giá thiếu là null, không ném lỗi', async () => {
+  const { parseVrb } = await import('../src/parsers.mjs');
+  const j = { data: { data: { time_update: '09:00', date_update: '28/12/2026', attached: [{ CurrencyCode: 'RUB', Buy: '258.89', Transfer: '-', Sell: '-' }] } } };
+  const p = parseVrb(j);
+  assert.equal(p.RUB_BUY_CASH, 258.89); assert.equal(p.RUB_SELL, null); assert.equal(p.RUB_BUY_TRANSFER, null);
+});

@@ -183,6 +183,8 @@ export function parseVrb(json) {
     RUB_BUY_TRANSFER: parseEnNumber(r.Transfer),
     RUB_SELL: parseEnNumber(r.Sell),
   };
-  if (!(out.RUB_BUY_TRANSFER > 0 && out.RUB_SELL > 0)) throw new Error('VRB: thiếu giá RUB');
+  // Từ 27/12/2026 VRB có lúc chỉ niêm yết mua tiền mặt: trả null cho giá thiếu, nơi gọi tự quyết định.
+  for (const k of ['RUB_BUY_CASH', 'RUB_BUY_TRANSFER', 'RUB_SELL']) if (!(out[k] > 0)) out[k] = null;
+  if (out.RUB_BUY_CASH == null && out.RUB_BUY_TRANSFER == null && out.RUB_SELL == null) throw new Error('VRB: thiếu giá RUB');
   return out;
 }

@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '7 * * * *'   # du phong; lich chinh do cron-job.org goi moi gio phut 7
   workflow_dispatch:
+    inputs:
+      vrb_b64:
+        description: 'Gia VRB (JSON API, base64) do may Mac o Viet Nam gui len'
+        required: false
+        default: ''
   push:
     branches: [main]
     paths: ['src/**', 'test/**', '.github/workflows/rates.yml']
@@ -21,6 +26,10 @@ jobs:
           node-version: 22
       - name: Unit test
         run: npm test
+      - name: Nhan gia VRB tu Mac (neu co)
+        env:
+          VRB_B64: ${{ inputs.vrb_b64 }}
+        run: node src/relay-in.mjs
       - name: Lay gia 5 nguon
         run: npm run fetch | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Kiem tra 8 gia

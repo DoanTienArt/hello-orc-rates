@@ -40,6 +40,8 @@ export function check(data, now = new Date()) {
   for (const [name, key, field, rule] of ITEMS) {
     const s = data && data.sources && data.sources[key];
     const v = s && s.values && s.values[field];
+    const notListed = !!(s && s.status === 'LIVE_VERIFIED' && Array.isArray(s.not_listed) && s.not_listed.includes(field));
+    if (notListed) continue; // VRB không niêm yết giá này: không phải lỗi (quyết định 28/12/2026)
     if (!s || s.status !== 'LIVE_VERIFIED' || typeof v !== 'number' || !isFinite(v) || v <= 0) {
       errors.push(`${name} lỗi${s && s.status && s.status !== 'LIVE_VERIFIED' ? ' (' + s.status + ')' : ''}`);
       continue;

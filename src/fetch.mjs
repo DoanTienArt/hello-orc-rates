@@ -106,9 +106,12 @@ const SOURCES = {
         ({ body, received_at } = relay); via = 'mac-relay-vn';
       }
       const p = parseVrb(json(body));
-      const detail = { via, received_at, RUB_BUY_CASH: p.RUB_BUY_CASH, RUB_BUY_TRANSFER: p.RUB_BUY_TRANSFER, RUB_SELL: p.RUB_SELL };
-      if (p.RUB_SELL == null) throw new SourceError(`VRB không niêm yết giá bán RUB (mua TM ${p.RUB_BUY_CASH ?? '-'}, mua CK ${p.RUB_BUY_TRANSFER ?? '-'})`, STATUS.UNAVAILABLE);
-      return { effective_at: p.effective_at, values: { RUB_BUY_CASH: p.RUB_BUY_CASH, RUB_BUY_TRANSFER: p.RUB_BUY_TRANSFER, RUB_SELL: p.RUB_SELL }, detail };
+      // Quyết định 28/12/2026: giá VRB không niêm yết vẫn là LIVE_VERIFIED (dấu xanh). values CHỈ chứa giá có niêm yết;
+      // tên giá không niêm yết nằm ở not_listed (giao diện hiện 0 / "không có", không đem 0 đi tính).
+      const keys = ['RUB_BUY_CASH', 'RUB_BUY_TRANSFER', 'RUB_SELL'];
+      const not_listed = keys.filter((k) => p[k] == null);
+      const values = Object.fromEntries(keys.filter((k) => p[k] != null).map((k) => [k, p[k]]));
+      return { effective_at: p.effective_at, values, not_listed, detail: { via, received_at } };
     } },
 };
 
@@ -118,6 +121,7 @@ async function runOne(key, def, prev) {
   try {
     const r = await def.run();
     return { ...base, status: r.status || STATUS.LIVE_VERIFIED, effective_at: r.effective_at, values: r.values,
+      ...(r.not_listed && r.not_listed.length ? { not_listed: r.not_listed } : {}),
       detail: r.detail || null, last_success_at: fetched_at, error: null, last_good: null };
   } catch (e) {
     const status = e instanceof SourceError ? e.status : STATUS.PARSER_ERROR;

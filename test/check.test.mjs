@@ -38,3 +38,10 @@ test('CBR: thứ Bảy dùng cho CN và T2, T3 phải có giá mới', () => {
   assert.deepEqual(cbrErr('2026-12-28T03:00:00Z'), []); // T2 28/12
   assert.equal(cbrErr('2026-12-29T03:00:00Z').length, 3); // T3 29/12
 });
+
+test('VRB không niêm yết giá bán (not_listed) -> không lỗi', () => {
+  const d = base(); delete d.sources.vrb.values.RUB_SELL; d.sources.vrb.not_listed = ['RUB_SELL'];
+  assert.deepEqual(check(d, NOW).errors, []);
+  delete d.sources.vrb.not_listed; // thiếu giá mà không ghi not_listed -> vẫn là lỗi
+  assert.equal(check(d, NOW).errors.length, 1);
+});

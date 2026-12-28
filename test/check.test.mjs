@@ -29,3 +29,12 @@ test('file quá 2 giờ -> lỗi file cũ', () => {
 test('không có file -> lỗi', () => {
   assert.ok(check(null, NOW).errors.length > 0);
 });
+
+test('CBR: thứ Bảy dùng cho CN và T2, T3 phải có giá mới', () => {
+  const d = base(); d.sources.cbr.effective_at = '2026-12-26'; // thứ Bảy
+  const cbrErr = (t) => check(d, new Date(t)).errors.filter((e) => e.startsWith('CBR'));
+  // giữ các nguồn khác hợp lệ: chỉ xét lỗi CBR
+  assert.deepEqual(cbrErr('2026-12-27T03:00:00Z'), []); // CN 27/12
+  assert.deepEqual(cbrErr('2026-12-28T03:00:00Z'), []); // T2 28/12
+  assert.equal(cbrErr('2026-12-29T03:00:00Z').length, 3); // T3 29/12
+});

@@ -22,8 +22,18 @@ const ITEMS = [
   ['VCB EUR', 'vcb', 'EUR_SELL', 'sameDay']
 ];
 
+// CBR đặt tỷ giá cho các ngày thứ Ba..thứ Bảy; tỷ giá thứ Bảy dùng luôn cho Chủ nhật và thứ Hai.
+// => ngày hiệu lực tối thiểu hợp lệ: hôm nay (T3..T7), hoặc thứ Bảy vừa rồi (CN, T2).
+// (Kỳ nghỉ lễ dài của Nga, vd 1–8/1, vẫn sẽ báo lỗi: chấp nhận, vì khi đó CBR thật sự không cập nhật.)
+export function cbrMinDate(today) {
+  const d = new Date(today + 'T00:00:00Z');
+  const back = { 0: 1, 1: 2 }[d.getUTCDay()] || 0; // CN lùi 1, T2 lùi 2
+  return new Date(d.getTime() - back * 24 * H).toISOString().slice(0, 10);
+}
+
 export function check(data, now = new Date()) {
   const today = vnDate(now);
+  const cbrMin = cbrMinDate(today);
   const errors = [];
   const gen = data && data.generated_at ? new Date(data.generated_at) : null;
   if (!gen || now - gen > 2 * H) errors.push(`File giá cũ (${gen ? vnTime(gen) + ' ' + vnDate(gen) : 'không có'})`);
@@ -36,7 +46,7 @@ export function check(data, now = new Date()) {
     }
     if (rule === 'fresh2h' && now - new Date(s.fetched_at) > 2 * H) errors.push(`${name} cũ hơn 2 giờ`);
     if (rule === 'sameDay' && (!s.effective_at || vnDate(s.effective_at) !== today)) errors.push(`${name} không phải giá hôm nay (${s.effective_at ? vnDate(s.effective_at) : '?'})`);
-    if (rule === 'cbr' && (!s.effective_at || String(s.effective_at).slice(0, 10) < today)) errors.push(`${name} hiệu lực ${s.effective_at || '?'} < hôm nay`);
+    if (rule === 'cbr' && (!s.effective_at || String(s.effective_at).slice(0, 10) < cbrMin)) errors.push(`${name} hiệu lực ${s.effective_at || '?'} cũ (cần ≥ ${cbrMin})`);
   }
   // gộp lỗi trùng của cùng nguồn CBR
   return { errors: [...new Set(errors)], total: ITEMS.length, today };

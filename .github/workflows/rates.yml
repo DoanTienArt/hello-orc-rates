@@ -46,7 +46,7 @@ jobs:
           git add data/
           git diff --cached --quiet && exit 0
           git commit -m "data: cap nhat ty gia $(date -u +%Y-%m-%dT%H:%MZ)"
-          git pull --rebase -q origin main
+          git pull --rebase -X theirs -q origin main
           git push
       - name: Bao loi (GitHub gui email)
         if: steps.check.outcome == 'failure'

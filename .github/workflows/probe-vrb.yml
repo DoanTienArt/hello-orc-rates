@@ -1,0 +1,29 @@
+name: Probe VRB (tam thoi)
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/probe-vrb.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: DNS va ket noi truc tiep tu GitHub
+        run: |
+          getent ahosts www.vrbank.com.vn || true
+          curl -sS -m 25 -o /dev/null -w 'direct www: %{http_code} %{remote_ip} %{time_total}s\n' https://www.vrbank.com.vn/api/v1/exchange-rate || true
+          curl -sS -m 25 -o /dev/null -w 'direct apex: %{http_code} %{remote_ip}\n' https://vrbank.com.vn/ || true
+      - name: Kiem tra tu nhieu nuoc (check-host.net)
+        run: |
+          id=$(curl -s -H 'Accept: application/json' "https://check-host.net/check-http?host=https://www.vrbank.com.vn/api/v1/exchange-rate&max_nodes=60" | tee /tmp/a.json | python3 -c 'import sys,json;print(json.load(sys.stdin)["request_id"])')
+          sleep 40
+          curl -s -H 'Accept: application/json' "https://check-host.net/check-result/$id" > /tmp/r.json
+          python3 - <<'PY'
+          import json
+          a=json.load(open('/tmp/a.json'));r=json.load(open('/tmp/r.json'))
+          for n,res in sorted(r.items()):
+              loc=a['nodes'].get(n,['','',''])
+              v=res[0] if res else None
+              print(f"{loc[1] if len(loc)>1 else ''} {loc[2] if len(loc)>2 else ''}: {v}")
+          PY

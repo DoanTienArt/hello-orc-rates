@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T18:07:25.239Z",
+  "generated_at": "2026-12-30T18:07:59.040Z",
   "target_usdt": 5000,
   "sources": {
     "cbr": {
@@ -9,7 +9,7 @@
       "unit": "VND/RUB; RUB/USD; RUB/EUR",
       "side": "chính thức",
       "url": "https://www.cbr.ru/scripts/XML_daily.asp",
-      "fetched_at": "2026-12-30T18:07:14.705Z",
+      "fetched_at": "2026-12-30T18:07:48.505Z",
       "status": "LIVE_VERIFIED",
       "effective_at": "2026-12-31",
       "values": {
@@ -33,7 +33,7 @@
           }
         }
       },
-      "last_success_at": "2026-12-30T18:07:14.705Z",
+      "last_success_at": "2026-12-30T18:07:48.505Z",
       "error": null,
       "last_good": null
     },
@@ -43,7 +43,7 @@
       "unit": "VND/USD; VND/EUR",
       "side": "SELL (bán)",
       "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
-      "fetched_at": "2026-12-30T18:07:14.745Z",
+      "fetched_at": "2026-12-30T18:07:48.546Z",
       "status": "LIVE_VERIFIED",
       "effective_at": "2026-12-31T00:56:59+07:00",
       "values": {
@@ -64,7 +64,7 @@
           "BUY_TRANSFER": 27093.95
         }
       },
-      "last_success_at": "2026-12-30T18:07:14.745Z",
+      "last_success_at": "2026-12-30T18:07:48.546Z",
       "error": null,
       "last_good": null
     },
@@ -75,17 +75,17 @@
       "side": "ASK",
       "volume": "đầu sổ, KHÔNG phải 5K",
       "url": "https://api.rapira.net/open/market/rates",
-      "fetched_at": "2026-12-30T18:07:14.746Z",
+      "fetched_at": "2026-12-30T18:07:48.547Z",
       "status": "LIVE_VERIFIED",
       "effective_at": null,
       "values": {
         "ASK_TOP": 88.04
       },
       "detail": {
-        "best_bid": 88.02,
+        "best_bid": 88.03,
         "fee": 0
       },
-      "last_success_at": "2026-12-30T18:07:14.746Z",
+      "last_success_at": "2026-12-30T18:07:48.547Z",
       "error": null,
       "last_good": null
     },
@@ -96,28 +96,28 @@
       "side": "ASK",
       "volume": "5000 USDT",
       "url": "https://api.rapira.net/market/exchange-plate-mini",
-      "fetched_at": "2026-12-30T18:07:14.747Z",
+      "fetched_at": "2026-12-30T18:07:48.548Z",
       "status": "LIVE_VERIFIED",
       "effective_at": null,
       "values": {
-        "ASK_VWAP_5K": 88.04941936
+        "ASK_VWAP_5K": 88.04902532
       },
       "detail": {
         "levels_used": [
           {
             "price": 88.04,
-            "amount": 290.32
+            "amount": 487.34
           },
           {
             "price": 88.05,
-            "amount": 4709.68
+            "amount": 4512.66
           }
         ],
         "worst_price": 88.05,
         "book_levels": 24,
         "amount_unit_note": "amount = USDT (suy luận)"
       },
-      "last_success_at": "2026-12-30T18:07:14.747Z",
+      "last_success_at": "2026-12-30T18:07:48.548Z",
       "error": null,
       "last_good": null
     },
@@ -128,7 +128,7 @@
       "side": "Người dùng BÁN USDT (đối tác BUY)",
       "volume": "5000 USDT",
       "url": "https://p2p.binance.com/bapi/c2c/v2/friendly/c2c/adv/search",
-      "fetched_at": "2026-12-30T18:07:14.748Z",
+      "fetched_at": "2026-12-30T18:07:48.550Z",
       "status": "LIVE_VERIFIED",
       "effective_at": null,
       "values": {
@@ -169,9 +169,9 @@
           ]
         },
         "eligible_count": 7,
-        "ads_scanned": 59
+        "ads_scanned": 60
       },
-      "last_success_at": "2026-12-30T18:07:14.748Z",
+      "last_success_at": "2026-12-30T18:07:48.550Z",
       "error": null,
       "last_good": null
     },
@@ -181,29 +181,27 @@
       "unit": "VND/RUB",
       "side": "mua tiền mặt / mua CK / bán",
       "url": "https://www.vrbank.com.vn/api/v1/exchange-rate",
-      "fetched_at": "2026-12-30T18:07:14.749Z",
-      "status": "UNAVAILABLE",
-      "effective_at": null,
-      "values": null,
-      "detail": null,
-      "last_success_at": "2026-12-30T16:02:26.166Z",
-      "error": "Mạng: UND_ERR_CONNECT_TIMEOUT",
-      "last_good": {
-        "values": {
-          "RUB_BUY_CASH": 215.52,
-          "RUB_BUY_TRANSFER": 252.07,
-          "RUB_SELL": 323.6
-        },
-        "effective_at": "2026-12-30T18:00:00+07:00",
-        "fetched_at": "2026-12-30T16:02:26.166Z",
-        "status": "HISTORICAL"
-      }
+      "fetched_at": "2026-12-30T18:07:48.551Z",
+      "status": "LIVE_VERIFIED",
+      "effective_at": "2026-12-30T18:00:00+07:00",
+      "values": {
+        "RUB_BUY_CASH": 215.52,
+        "RUB_BUY_TRANSFER": 252.07,
+        "RUB_SELL": 323.6
+      },
+      "detail": {
+        "via": "mac-relay-vn",
+        "received_at": "2026-12-30T18:07:48.131Z"
+      },
+      "last_success_at": "2026-12-30T18:07:48.551Z",
+      "error": null,
+      "last_good": null
     }
   },
   "derived": {
     "cross_rb": {
       "status": "LIVE_VERIFIED",
-      "VND_PER_RUB": 298.1734597551127,
+      "VND_PER_RUB": 298.17479415114553,
       "formula": "Binance SELL 5K / Rapira ASK VWAP 5K"
     }
   }

@@ -576,3 +576,4 @@
 {"at":"2027-01-01T04:07:23.307Z","changed":{"binance_5k":{"values":{"SELL_5K":26245},"effective_at":null,"status":"LIVE_VERIFIED"}}}
 {"at":"2027-01-01T05:07:23.223Z","changed":{"binance_5k":{"values":{"SELL_5K":26230},"effective_at":null,"status":"LIVE_VERIFIED"}}}
 {"at":"2027-01-01T06:07:19.991Z","changed":{"binance_5k":{"values":{"SELL_5K":26235},"effective_at":null,"status":"LIVE_VERIFIED"}}}
+{"at":"2027-01-01T06:36:45.527Z","changed":{"binance_5k":{"values":{"SELL_5K":26237},"effective_at":null,"status":"LIVE_VERIFIED"},"vrb":{"values":{"RUB_BUY_CASH":215.52,"RUB_BUY_TRANSFER":252.07,"RUB_SELL":323.6},"effective_at":"2026-12-31T08:52:00+07:00","status":"LIVE_VERIFIED"}}}
